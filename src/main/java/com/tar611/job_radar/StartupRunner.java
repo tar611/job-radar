@@ -5,7 +5,7 @@ import org.springframework.stereotype.Component;
 
 import org.springframework.web.client.RestClient;
 
-
+import com.tar611.job_radar.GreenHouseJob;
 
 
 @Component
@@ -25,7 +25,13 @@ public class StartupRunner implements CommandLineRunner {
         System.out.println("Found " + response.jobs().size() + " jobs");
 
         for (GreenHouseJob job : response.jobs()) {
-            System.out.println(job.title() + "|" + job.first_published().substring(0,10) + "|" + job.location().name() + "|" + job.absolute_url());
+
+            //List = key_terms;
+
+
+            if (job.title().contains("New Grad") || job.title().contains("Junior") || job.title().contains("Associate") || job.title().contains("Entry")) {
+                System.out.println(job.title() + "|" + job.first_published().substring(0,10) + "|" + job.location().name() + "|" + job.absolute_url());
+            }
         }
     }
 }
